@@ -747,8 +747,8 @@ P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\al
 <div class="cell-output cell-output-stdout">
 <pre><code>             test_one
 disease_state   0   1
-            0 455 452
-            1   6  87</code></pre>
+            0 455 457
+            1   5  83</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(disease_state,test_one,test_two,Y)</span>
 <span id="cb7-2"><a href=""></a></span>
@@ -760,11 +760,11 @@ Call:  glm(formula = Y ~ disease_state, family = binomial())
 
 Coefficients:
   (Intercept)  disease_state  
-      -0.4973         2.4069  
+      -0.5484         2.0525  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1363 
-Residual Deviance: 1274     AIC: 1278</code></pre>
+Null Deviance:      1351 
+Residual Deviance: 1282     AIC: 1286</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="co"># test one comparison</span></span>
 <span id="cb9-2"><a href=""></a>res <span class="ot">&lt;-</span> <span class="fu">glm</span>(Y <span class="sc">~</span> test_one, <span class="at">family=</span><span class="fu">binomial</span>())</span>
@@ -775,11 +775,11 @@ Call:  glm(formula = Y ~ test_one, family = binomial())
 
 Coefficients:
 (Intercept)     test_one  
-    -0.4000       0.1727  
+    -0.5622       0.3315  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1363 
-Residual Deviance: 1361     AIC: 1365</code></pre>
+Null Deviance:      1351 
+Residual Deviance: 1344     AIC: 1348</code></pre>
 </div>
 </div>
 </section>
@@ -837,9 +837,8 @@ Residual Deviance: 1361     AIC: 1365</code></pre>
 <li>In general using a diagnostic test to associate disease state with an outcome pushes the association to the null.</li>
 </ul>
 </section>
-<section id="questions-and-discussion" class="slide level2">
-<h2>Questions and discussion</h2>
-<p><strong>Thank you</strong></p>
+<section id="questions" class="slide level2" data-background-iframe="apps/questions.html">
+<h2>Questions</h2>
 </section>
 <section id="references" class="slide level2 allowframebreaks smaller scrollable">
 <h2>References</h2>

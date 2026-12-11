@@ -590,9 +590,7 @@ flowchart TB
 - In general using a diagnostic test to associate disease state with an outcome pushes the association to the null.
 
 
-## Questions and discussion
-
-**Thank you**
+## Questions{background-iframe="apps/questions.html"}
 
 ## References {.allowframebreaks}
 
