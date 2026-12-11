@@ -136,7 +136,7 @@ Overview of the main issues:
 1. Imperfect diagnostic test performance
 2. Incorporation bias
 3. Verification bias
-4. other forms of bias
+4. Other forms of bias
 5. Multiple imperfect tests and the absence of a gold standard
 
 
@@ -149,6 +149,7 @@ Overview of the main issues:
 - Can artificially inflate apparent diagnostic accuracy.
 
 Examples:
+
 - Composite reference standards
 - Clinical adjudication incorporating test results
 - Expert review with knowledge of the index test
@@ -223,6 +224,14 @@ $$P(T_ R = 0 \mid T_C = 0 ) = \frac{(1 - \alpha_R)\pi + \beta_R(1 - \pi)}{1 - \a
 
 ## What is verification bias?
 
+```{mermaid}
+flowchart TD
+    C{Test result?} -->|Positive| D[Verification test]
+    C -->|Negative| E[No verification]
+    D --> F[True disease status observed]
+    E --> G[True disease status unknown]
+```
+
 - Not everyone receives the reference-standard test.
 - Probability of verification depends on the index-test result.
 - Disease status is selectively observed.
@@ -279,7 +288,7 @@ Expected verified table, assuming verification depends only on index-test result
   title="Interactive diagnostic confusion table">
 </iframe>
 
-## Verification bias: algebraic consequences
+## Verification bias: consequences
 
 | | Disease + | Disease − |
 |---|---|---|
@@ -426,15 +435,16 @@ Data when disease are known are:
 - But only have $4 - 1 = 3$ degrees of freedom
 - variables of interest are prevalence $\pi$, sensitivity $Se$ and specificity $Sp$,
 so just identified.
-- However with a single test without knowing disease status, models in general aren't identified.
+- However with a single test without knowing disease status, models in general aren't identifiable.
+- In general have $2^K - 1$ degrees of freedom and $2K + 1$ parameters, which are equal when $K = 3$.
+- Other approaches:
   - prior information
   - Hui–Walter approach: multiple populations with differing prevalence
 
 
 
-## What if there is no gold standard?
+## Latent class modelling
 
-Latent class modelling approach:
 
 - True disease status is unobserved.
 - Multiple imperfect tests provide information.
@@ -468,7 +478,25 @@ $$
 
 - No dependence on $D_i$, but still may end up with identifiability issues!
 
+## Conditional dependence
 
+- Conditional independence may be unrealistic in general.
+- Correlated molecular assays.
+- Shared specimen quality or viral-load effects.
+- Dependence between serological assays.
+
+Potential approaches:
+
+- Explicit dependence parameters
+- Shared random effects
+- Informative priors based on external data
+
+## Hierarchical latent class models
+
+- Variation in prevalence across populations.
+- Variation in sensitivity and specificity.
+- Partial pooling.
+- Regression structures for prevalence and test performance.
 
 
 ## Association of disease state with an outcome
@@ -547,36 +575,19 @@ flowchart TB
 ```
 
 
-## Conditional dependence
 
-- Conditional independence may be unrealistic in general.
-- Correlated molecular assays.
-- Shared specimen quality or viral-load effects.
-- Dependence between serological assays.
-
-Potential approaches:
-
-- Explicit dependence parameters
-- Shared random effects
-- Informative priors based on external data
-
-## Hierarchical latent class models
-
-- Variation in prevalence across populations.
-- Variation in sensitivity and specificity.
-- Partial pooling.
-- Regression structures for prevalence and test performance.
 
 ## Conclusions
 
 
 
-**What are we actually estimating?**
+**What are we actually trying to estimate?**
 
-- Apparent prevalence is not necessarily true prevalence.
+- Apparent prevalence is often not true prevalence.
 - Imperfect test performance introduces misclassification.
 - Incorporation and verification can introduce additional bias, but lots of other places biases can creep in!
-- Bayesian methods can incorporate validation information, account for population heterogeneity and estimate latent disease status.
+- Latent class models and Bayesian methods can incorporate validation information, account for population heterogeneity and estimate latent disease status.
+- In general using a diagnostic test to associate disease state with an outcome pushes the association to the null.
 
 
 ## Questions and discussion

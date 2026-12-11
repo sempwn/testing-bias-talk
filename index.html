@@ -292,7 +292,7 @@ q=\alpha\pi+(1-\beta)(1-\pi)
 <li>Imperfect diagnostic test performance</li>
 <li>Incorporation bias</li>
 <li>Verification bias</li>
-<li>other forms of bias</li>
+<li>Other forms of bias</li>
 <li>Multiple imperfect tests and the absence of a gold standard</li>
 </ol>
 </section></section>
@@ -308,7 +308,12 @@ q=\alpha\pi+(1-\beta)(1-\pi)
 <li>The test is no longer evaluated independently.</li>
 <li>Can artificially inflate apparent diagnostic accuracy.</li>
 </ul>
-<p>Examples: - Composite reference standards - Clinical adjudication incorporating test results - Expert review with knowledge of the index test</p>
+<p>Examples:</p>
+<ul>
+<li>Composite reference standards</li>
+<li>Clinical adjudication incorporating test results</li>
+<li>Expert review with knowledge of the index test</li>
+</ul>
 </section>
 <section id="incorporation-bias-or-composite-reference-standard" class="slide level2">
 <h2>Incorporation bias: OR composite reference standard</h2>
@@ -365,6 +370,22 @@ C=I\land R
 </section>
 <section id="what-is-verification-bias" class="slide level2">
 <h2>What is verification bias?</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    C{Test result?} --&gt;|Positive| D[Verification test]
+    C --&gt;|Negative| E[No verification]
+    D --&gt; F[True disease status observed]
+    E --&gt; G[True disease status unknown]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <ul>
 <li>Not everyone receives the reference-standard test.</li>
 <li>Probability of verification depends on the index-test result.</li>
@@ -444,8 +465,8 @@ v_-=P(V=1\mid T=0)
 <iframe src="apps/verification-prevalence.html" width="100%" height="560px" scrolling="no" style="border: none; overflow: hidden;" title="Interactive diagnostic confusion table">
 </iframe>
 </section>
-<section id="verification-bias-algebraic-consequences" class="slide level2">
-<h2>Verification bias: algebraic consequences</h2>
+<section id="verification-bias-consequences" class="slide level2">
+<h2>Verification bias: consequences</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -632,16 +653,17 @@ v_-=P(V=1\mid T=0)
 <ul>
 <li>But only have <span class="math inline">\(4 - 1 = 3\)</span> degrees of freedom</li>
 <li>variables of interest are prevalence <span class="math inline">\(\pi\)</span>, sensitivity <span class="math inline">\(Se\)</span> and specificity <span class="math inline">\(Sp\)</span>, so just identified.</li>
-<li>However with a single test without knowing disease status, models in general aren’t identified.
+<li>However with a single test without knowing disease status, models in general aren’t identifiable.</li>
+<li>In general have <span class="math inline">\(2^K - 1\)</span> degrees of freedom and <span class="math inline">\(2K + 1\)</span> parameters, which are equal when <span class="math inline">\(K = 3\)</span>.</li>
+<li>Other approaches:
 <ul>
 <li>prior information</li>
 <li>Hui–Walter approach: multiple populations with differing prevalence</li>
 </ul></li>
 </ul>
 </section>
-<section id="what-if-there-is-no-gold-standard" class="slide level2">
-<h2>What if there is no gold standard?</h2>
-<p>Latent class modelling approach:</p>
+<section id="latent-class-modelling" class="slide level2">
+<h2>Latent class modelling</h2>
 <ul>
 <li>True disease status is unobserved.</li>
 <li>Multiple imperfect tests provide information.</li>
@@ -670,6 +692,30 @@ P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\al
 \]</span></p>
 <ul>
 <li>No dependence on <span class="math inline">\(D_i\)</span>, but still may end up with identifiability issues!</li>
+</ul>
+</section>
+<section id="conditional-dependence" class="slide level2">
+<h2>Conditional dependence</h2>
+<ul>
+<li>Conditional independence may be unrealistic in general.</li>
+<li>Correlated molecular assays.</li>
+<li>Shared specimen quality or viral-load effects.</li>
+<li>Dependence between serological assays.</li>
+</ul>
+<p>Potential approaches:</p>
+<ul>
+<li>Explicit dependence parameters</li>
+<li>Shared random effects</li>
+<li>Informative priors based on external data</li>
+</ul>
+</section>
+<section id="hierarchical-latent-class-models" class="slide level2">
+<h2>Hierarchical latent class models</h2>
+<ul>
+<li>Variation in prevalence across populations.</li>
+<li>Variation in sensitivity and specificity.</li>
+<li>Partial pooling.</li>
+<li>Regression structures for prevalence and test performance.</li>
 </ul>
 </section>
 <section id="association-of-disease-state-with-an-outcome" class="slide level2">
@@ -701,8 +747,8 @@ P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\al
 <div class="cell-output cell-output-stdout">
 <pre><code>             test_one
 disease_state   0   1
-            0 472 424
-            1   7  97</code></pre>
+            0 455 452
+            1   6  87</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(disease_state,test_one,test_two,Y)</span>
 <span id="cb7-2"><a href=""></a></span>
@@ -714,11 +760,11 @@ Call:  glm(formula = Y ~ disease_state, family = binomial())
 
 Coefficients:
   (Intercept)  disease_state  
-      -0.4588         2.4047  
+      -0.4973         2.4069  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1371 
-Residual Deviance: 1275     AIC: 1279</code></pre>
+Null Deviance:      1363 
+Residual Deviance: 1274     AIC: 1278</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="co"># test one comparison</span></span>
 <span id="cb9-2"><a href=""></a>res <span class="ot">&lt;-</span> <span class="fu">glm</span>(Y <span class="sc">~</span> test_one, <span class="at">family=</span><span class="fu">binomial</span>())</span>
@@ -729,11 +775,11 @@ Call:  glm(formula = Y ~ test_one, family = binomial())
 
 Coefficients:
 (Intercept)     test_one  
-    -0.4194       0.3234  
+    -0.4000       0.1727  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1371 
-Residual Deviance: 1364     AIC: 1368</code></pre>
+Null Deviance:      1363 
+Residual Deviance: 1361     AIC: 1365</code></pre>
 </div>
 </div>
 </section>
@@ -780,38 +826,15 @@ Residual Deviance: 1364     AIC: 1368</code></pre>
 </div>
 </div>
 </section>
-<section id="conditional-dependence" class="slide level2">
-<h2>Conditional dependence</h2>
-<ul>
-<li>Conditional independence may be unrealistic in general.</li>
-<li>Correlated molecular assays.</li>
-<li>Shared specimen quality or viral-load effects.</li>
-<li>Dependence between serological assays.</li>
-</ul>
-<p>Potential approaches:</p>
-<ul>
-<li>Explicit dependence parameters</li>
-<li>Shared random effects</li>
-<li>Informative priors based on external data</li>
-</ul>
-</section>
-<section id="hierarchical-latent-class-models" class="slide level2">
-<h2>Hierarchical latent class models</h2>
-<ul>
-<li>Variation in prevalence across populations.</li>
-<li>Variation in sensitivity and specificity.</li>
-<li>Partial pooling.</li>
-<li>Regression structures for prevalence and test performance.</li>
-</ul>
-</section>
 <section id="conclusions" class="slide level2">
 <h2>Conclusions</h2>
-<p><strong>What are we actually estimating?</strong></p>
+<p><strong>What are we actually trying to estimate?</strong></p>
 <ul>
-<li>Apparent prevalence is not necessarily true prevalence.</li>
+<li>Apparent prevalence is often not true prevalence.</li>
 <li>Imperfect test performance introduces misclassification.</li>
 <li>Incorporation and verification can introduce additional bias, but lots of other places biases can creep in!</li>
-<li>Bayesian methods can incorporate validation information, account for population heterogeneity and estimate latent disease status.</li>
+<li>Latent class models and Bayesian methods can incorporate validation information, account for population heterogeneity and estimate latent disease status.</li>
+<li>In general using a diagnostic test to associate disease state with an outcome pushes the association to the null.</li>
 </ul>
 </section>
 <section id="questions-and-discussion" class="slide level2">
