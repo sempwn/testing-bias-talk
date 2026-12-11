@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incorporation Bias: OR Composite Reference</title>
+
+<style>
+:root {
+  --ink: #263746;
+  --muted: #647582;
+  --navy: #003B5C;
+  --blue: #0077A8;
+  --teal: #00A6A6;
+  --line: #D7E3E9;
+  --panel: #F3F7F9;
+  --pale-blue: #EAF4F8;
+  --teal-pale: #E8F5F4;
+  --orange-pale: #FFF1E3;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  padding: 8px 12px;
+  color: var(--ink);
+  background: #fff;
+  font: 14px/1.32 "Avenir Next Rounded", "Avenir Next",
+        Avenir, Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 690px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.18rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.control {
+  min-width: 0;
+  padding: 7px 9px 5px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+label {
+  color: var(--navy);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+output {
+  color: var(--blue);
+  font-size: .82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 6px 0 0;
+  accent-color: var(--teal);
+}
+
+.section-head {
+  margin: 2px 0 4px;
+  color: var(--navy);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.table-wrap { min-width: 0; }
+
+.table-title {
+  margin: 0 0 4px;
+  color: var(--navy);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: .78rem;
+}
+
+th, td {
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+}
+
+thead th {
+  color: var(--navy);
+  background: var(--pale-blue);
+  font-weight: 700;
+}
+
+tbody th {
+  text-align: left;
+  color: var(--navy);
+  background: var(--panel);
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.tp { background: var(--teal-pale); }
+.fn, .fp { background: var(--orange-pale); }
+.tn { background: var(--pale-blue); }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.metric.highlight {
+  background: var(--teal-pale);
+  border-color: #A9D8D5;
+  border-left: 4px solid var(--teal);
+}
+
+.metric .name {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.metric .value {
+  color: var(--navy);
+  font-size: 1.22rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.takeaway {
+  padding: 7px 10px;
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+  background: var(--pale-blue);
+  color: var(--ink);
+  font-size: .8rem;
+}
+
+.foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+button:hover { background: var(--pale-blue); }
+
+@media (max-width: 760px) {
+  html, body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .app {
+    height: auto;
+    max-height: none;
+  }
+
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tables { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<h2>Incorporation bias: OR composite reference standard</h2>
+
+<p class="intro">
+The index test is included in the reference standard:
+a person is classified reference-positive if either the index
+test or the second test is positive.
+</p>
+
+<!-- Interactive parameters -->
+<section class="controls">
+
+  <div class="control">
+    <div class="control-head">
+      <label for="prev">True prevalence</label>
+      <output id="prevOut">10%</output>
+    </div>
+    <input id="prev" type="range" min="1" max="80" value="10">
+  </div>
+
+  <div class="control">
+    <div class="control-head">
+      <label for="sensA">Index sensitivity</label>
+      <output id="sensAOut">80%</output>
+    </div>
+    <input id="sensA" type="range" min="50" max="100" value="80">
+  </div>
+
+  <div class="control">
+    <div class="control-head">
+      <label for="specA">Index specificity</label>
+      <output id="specAOut">90%</output>
+    </div>
+    <input id="specA" type="range" min="50" max="100" value="90">
+  </div>
+
+  <div class="control">
+    <div class="control-head">
+      <label for="sensB">Second test sensitivity</label>
+      <output id="sensBOut">80%</output>
+    </div>
+    <input id="sensB" type="range" min="50" max="100" value="80">
+  </div>
+
+  <div class="control">
+    <div class="control-head">
+      <label for="specB">Second test specificity</label>
+      <output id="specBOut">90%</output>
+    </div>
+    <input id="specB" type="range" min="50" max="100" value="90">
+  </div>
+
+</section>
+
+<div class="actions">
+  <button id="reset" type="button">Reset values</button>
+</div>
+
+<!-- Confusion tables -->
+<section class="tables">
+
+  <div class="table-wrap">
+    <p class="table-title">
+      A. Index test compared with true disease status
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">True status</th>
+          <th colspan="2">Index test</th>
+          <th rowspan="2">Total</th>
+        </tr>
+        <tr>
+          <th>Positive</th>
+          <th>Negative</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>Disease present</th>
+          <td class="tp" id="aTP">720</td>
+          <td class="fn" id="aFN">180</td>
+          <td id="dTotal">900</td>
+        </tr>
+        <tr>
+          <th>Disease absent</th>
+          <td class="fp" id="aFP">900</td>
+          <td class="tn" id="aTN">8,100</td>
+          <td id="ndTotal">9,000</td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <td id="aPos">1,620</td>
+          <td id="aNeg">8,280</td>
+          <td>10,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <p class="table-title">
+      B. Index test compared with OR composite reference
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Composite status</th>
+          <th colspan="2">Index test</th>
+          <th rowspan="2">Total</th>
+        </tr>
+        <tr>
+          <th>Positive</th>
+          <th>Negative</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th>Reference positive</th>
+          <td class="tp" id="cTP">1,620</td>
+          <td class="fn" id="cFN">1,620</td>
+          <td id="cRefPos">3,240</td>
+        </tr>
+        <tr>
+          <th>Reference negative</th>
+          <td class="fp" id="cFP">0</td>
+          <td class="tn" id="cTN">6,760</td>
+          <td id="cRefNeg">6,760</td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <td id="cPos">1,620</td>
+          <td id="cNeg">8,380</td>
+          <td>10,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<p class="section-head">Estimated diagnostic accuracy</p>
+
+<section class="metrics">
+
+  <div class="metric">
+    <div class="name">Index sensitivity (vs true disease)</div>
+    <div class="value" id="trueSe">80.0%</div>
+  </div>
+
+  <div class="metric highlight">
+    <div class="name">Index sensitivity (vs composite reference)</div>
+    <div class="value" id="compSe">50.0%</div>
+  </div>
+
+  <div class="metric">
+    <div class="name">Index specificity (vs true disease)</div>
+    <div class="value" id="trueSp">90.0%</div>
+  </div>
+
+  <div class="metric highlight">
+    <div class="name">Index specificity (vs composite reference)</div>
+    <div class="value" id="compSp">100.0%</div>
+  </div>
+
+</section>
+
+<div class="takeaway" id="takeaway">
+  The index test has 100% apparent specificity against the OR
+  composite because every index-positive result is automatically
+  reference-positive. This agreement is built into the definition,
+  not evidence of perfect specificity.
+</div>
+
+<p class="foot">
+Expected counts per 10,000. Assumes the two tests are conditionally
+independent given true disease status. Composite reference =
+index test positive OR second test positive.
+</p>
+
+</main>
+
+<script>
+(() => {
+
+  const N = 10000;
+
+  const ids = ["prev", "sensA", "specA", "sensB", "specB"];
+
+  const el = Object.fromEntries(
+    ids.map(id => [id, document.getElementById(id)])
+  );
+
+  const fmt = x =>
+    Number(x).toLocaleString("en-CA", {
+      maximumFractionDigits: 1
+    });
+
+  const pct = x => (100 * x).toFixed(1) + "%";
+
+  const put = (id, value) => {
+    document.getElementById(id).textContent = value;
+  };
+
+  function update() {
+
+    const p = Number(el.prev.value) / 100;
+    const seA = Number(el.sensA.value) / 100;
+    const spA = Number(el.specA.value) / 100;
+    const seB = Number(el.sensB.value) / 100;
+    const spB = Number(el.specB.value) / 100;
+
+    // True disease status
+    const diseased = N * p;
+    const nonDiseased = N * (1 - p);
+
+    // Index test A versus true disease status
+    const aTP = diseased * seA;
+    const aFN = diseased * (1 - seA);
+    const aFP = nonDiseased * (1 - spA);
+    const aTN = nonDiseased * spA;
+
+    /*
+      OR composite reference standard:
+
+      Reference positive = Test A positive OR Test B positive.
+      Reference negative = Test A negative AND Test B negative.
+
+      Assumes conditional independence of tests A and B
+      given true disease status.
+    */
+
+    // Index-positive results are always composite-positive.
+    const compTP =
+      aTP +
+      nonDiseased * (1 - spA) * (1 - spB);
+
+    // Index-negative but Test B-positive results.
+    const compFN =
+      diseased * (1 - seA) * seB;
+
+    // No index-positive results can be composite-negative.
+    const compFP = 0;
+
+    // Both tests must be negative.
+    const compTN =
+      nonDiseased * spA * spB;
+
+    const compRefPos = compTP + compFN;
+    const compRefNeg = compTN;
+
+    // Update parameter labels
+    put("prevOut", pct(p));
+    put("sensAOut", pct(seA));
+    put("specAOut", pct(spA));
+    put("sensBOut", pct(seB));
+    put("specBOut", pct(spB));
+
+    // Table A: true reference
+    put("aTP", fmt(aTP));
+    put("aFN", fmt(aFN));
+    put("aFP", fmt(aFP));
+    put("aTN", fmt(aTN));
+    put("dTotal", fmt(diseased));
+    put("ndTotal", fmt(nonDiseased));
+    put("aPos", fmt(aTP + aFP));
+    put("aNeg", fmt(aFN + aTN));
+
+    // Table B: composite reference
+    put("cTP", fmt(compTP));
+    put("cFN", fmt(compFN));
+    put("cFP", fmt(compFP));
+    put("cTN", fmt(compTN));
+    put("cRefPos", fmt(compRefPos));
+    put("cRefNeg", fmt(compRefNeg));
+    put("cPos", fmt(compTP));
+    put("cNeg", fmt(compFN + compTN));
+
+    // Diagnostic accuracy
+    const compositeSe =
+      compRefPos > 0 ? compTP / compRefPos : 0;
+
+    const compositeSp =
+      compRefNeg > 0 ? compTN / compRefNeg : 0;
+
+    put("trueSe", pct(seA));
+    put("trueSp", pct(spA));
+    put("compSe", pct(compositeSe));
+    put("compSp", pct(compositeSp));
+
+    // Dynamic interpretation
+    put(
+      "takeaway",
+      "The index test has " + pct(compositeSp) +
+      " apparent specificity against the OR composite because " +
+      "every index-positive result is automatically reference-positive. " +
+      "Its apparent sensitivity (" + pct(compositeSe) +
+      ") also differs from its true sensitivity (" + pct(seA) +
+      "). The apparent agreement is partly built into the " +
+      "reference-standard definition."
+    );
+  }
+
+  // Slider events
+  ids.forEach(id => {
+    el[id].addEventListener("input", update);
+  });
+
+  // Reset
+  document.getElementById("reset").addEventListener("click", () => {
+
+    const defaults = {
+      prev: 10,
+      sensA: 80,
+      specA: 90,
+      sensB: 80,
+      specB: 90
+    };
+
+    ids.forEach(id => {
+      el[id].value = defaults[id];
+    });
+
+    update();
+  });
+
+  update();
+
+})();
+</script>
+
+</body>
+</html>

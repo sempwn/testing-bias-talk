@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification Bias: Selective Reference Standard Testing</title>
+
+<style>
+:root {
+  --ink: #263746;
+  --muted: #647582;
+  --navy: #003B5C;
+  --blue: #0077A8;
+  --teal: #00A6A6;
+  --line: #D7E3E9;
+  --panel: #F3F7F9;
+  --pale-blue: #EAF4F8;
+  --teal-pale: #E8F5F4;
+  --orange-pale: #FFF1E3;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  padding: 8px 12px;
+  color: var(--ink);
+  background: #fff;
+  font: 14px/1.32 "Avenir Next Rounded", "Avenir Next",
+        Avenir, Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.18rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.control {
+  min-width: 0;
+  padding: 7px 9px 5px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.control.verification {
+  border-top-color: var(--teal);
+}
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+label {
+  color: var(--navy);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+output {
+  flex: 0 0 auto;
+  color: var(--blue);
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 6px 0 0;
+  accent-color: var(--teal);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-head {
+  margin: 1px 0 3px;
+  color: var(--navy);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+button {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: .74rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--pale-blue);
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.table-wrap {
+  min-width: 0;
+}
+
+.table-title {
+  margin: 0 0 4px;
+  color: var(--navy);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: .75rem;
+}
+
+th, td {
+  padding: 4px 5px;
+  border: 1px solid var(--line);
+}
+
+thead th {
+  color: var(--navy);
+  background: var(--pale-blue);
+  font-weight: 700;
+}
+
+tbody th {
+  text-align: left;
+  color: var(--navy);
+  background: var(--panel);
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.tp {
+  background: var(--teal-pale);
+}
+
+.fn, .fp {
+  background: var(--orange-pale);
+}
+
+.tn {
+  background: var(--pale-blue);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.metric.highlight {
+  background: var(--teal-pale);
+  border-color: #A9D8D5;
+  border-left: 4px solid var(--teal);
+}
+
+.metric .name {
+  color: var(--muted);
+  font-size: .69rem;
+}
+
+.metric .value {
+  color: var(--navy);
+  font-size: 1.16rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.takeaway {
+  padding: 7px 10px;
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+  background: var(--pale-blue);
+  color: var(--ink);
+  font-size: .77rem;
+}
+
+.foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: .68rem;
+}
+
+@media (max-width: 760px) {
+  html, body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .app {
+    height: auto;
+    max-height: none;
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tables {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+  <h2>Verification bias: selective reference standard testing</h2>
+
+  <p class="intro">
+    The reference standard is not applied to everyone. Adjust the probability
+    of verification separately for index-positive and index-negative individuals.
+  </p>
+
+  <!-- Interactive parameters -->
+  <section class="controls">
+
+    <div class="control">
+      <div class="control-head">
+        <label for="prev">True prevalence</label>
+        <output id="prevOut">10%</output>
+      </div>
+      <input id="prev" type="range" min="1" max="80" value="10">
+    </div>
+
+    <div class="control">
+      <div class="control-head">
+        <label for="sens">Index sensitivity</label>
+        <output id="sensOut">80%</output>
+      </div>
+      <input id="sens" type="range" min="50" max="100" value="80">
+    </div>
+
+    <div class="control">
+      <div class="control-head">
+        <label for="spec">Index specificity</label>
+        <output id="specOut">90%</output>
+      </div>
+      <input id="spec" type="range" min="50" max="100" value="90">
+    </div>
+
+    <div class="control verification">
+      <div class="control-head">
+        <label for="verifyPos">Verify index-positive</label>
+        <output id="verifyPosOut">90%</output>
+      </div>
+      <input id="verifyPos" type="range" min="0" max="100" value="90">
+    </div>
+
+    <div class="control verification">
+      <div class="control-head">
+        <label for="verifyNeg">Verify index-negative</label>
+        <output id="verifyNegOut">20%</output>
+      </div>
+      <input id="verifyNeg" type="range" min="0" max="100" value="20">
+    </div>
+
+  </section>
+
+  <div class="actions">
+    <p class="section-head">Expected results per 10,000 individuals</p>
+    <button id="reset" type="button">Reset values</button>
+  </div>
+
+  <!-- Comparison tables -->
+  <section class="tables">
+
+    <div class="table-wrap">
+      <p class="table-title">
+        A. Full population: index test vs true disease status
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">True status</th>
+            <th colspan="2">Index test</th>
+            <th rowspan="2">Total</th>
+          </tr>
+          <tr>
+            <th>Positive</th>
+            <th>Negative</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Disease present</th>
+            <td class="tp" id="fullTP">800</td>
+            <td class="fn" id="fullFN">200</td>
+            <td id="fullD">1,000</td>
+          </tr>
+          <tr>
+            <th>Disease absent</th>
+            <td class="fp" id="fullFP">900</td>
+            <td class="tn" id="fullTN">8,100</td>
+            <td id="fullND">9,000</td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <td id="fullPos">1,700</td>
+            <td id="fullNeg">8,300</td>
+            <td>10,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <p class="table-title">
+        B. Verified subset: index test vs reference standard
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Reference status</th>
+            <th colspan="2">Index test</th>
+            <th rowspan="2">Total</th>
+          </tr>
+          <tr>
+            <th>Positive</th>
+            <th>Negative</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Disease present</th>
+            <td class="tp" id="verTP">720</td>
+            <td class="fn" id="verFN">40</td>
+            <td id="verD">760</td>
+          </tr>
+          <tr>
+            <th>Disease absent</th>
+            <td class="fp" id="verFP">810</td>
+            <td class="tn" id="verTN">1,620</td>
+            <td id="verND">2,430</td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <td id="verPos">1,530</td>
+            <td id="verNeg">1,660</td>
+            <td id="verTotal">3,190</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <p class="section-head">
+    Diagnostic accuracy estimated from the verified subset
+  </p>
+
+  <section class="metrics">
+
+    <div class="metric">
+      <div class="name">Index sensitivity (full population)</div>
+      <div class="value" id="trueSe">80.0%</div>
+    </div>
+
+    <div class="metric highlight">
+      <div class="name">Apparent sensitivity (verified subset)</div>
+      <div class="value" id="appSe">94.7%</div>
+    </div>
+
+    <div class="metric">
+      <div class="name">Index specificity (full population)</div>
+      <div class="value" id="trueSp">90.0%</div>
+    </div>
+
+    <div class="metric highlight">
+      <div class="name">Apparent specificity (verified subset)</div>
+      <div class="value" id="appSp">66.7%</div>
+    </div>
+
+  </section>
+
+  <div class="takeaway" id="takeaway" aria-live="polite">
+    Because index-positive individuals are much more likely to receive the
+    reference standard, the verified subset over-represents positive index
+    results. The sensitivity and specificity calculated only among verified
+    individuals are biased.
+  </div>
+
+  <p class="foot">
+    Assumes verification is random within index-positive and index-negative
+    groups, and that the reference standard correctly identifies true disease
+    status. Expected counts are shown; fractional counts are possible.
+  </p>
+
+</main>
+
+<script>
+(() => {
+
+  const N = 10000;
+
+  const ids = [
+    "prev",
+    "sens",
+    "spec",
+    "verifyPos",
+    "verifyNeg"
+  ];
+
+  const el = Object.fromEntries(
+    ids.map(id => [id, document.getElementById(id)])
+  );
+
+  const fmt = x =>
+    Number(x).toLocaleString("en-CA", {
+      maximumFractionDigits: 1
+    });
+
+  const pct = x =>
+    Number.isFinite(x) ? (100 * x).toFixed(1) + "%" : "—";
+
+  const put = (id, value) => {
+    document.getElementById(id).textContent = value;
+  };
+
+  function update() {
+
+    const p = Number(el.prev.value) / 100;
+    const se = Number(el.sens.value) / 100;
+    const sp = Number(el.spec.value) / 100;
+    const vPos = Number(el.verifyPos.value) / 100;
+    const vNeg = Number(el.verifyNeg.value) / 100;
+
+    // True disease status.
+    const diseased = N * p;
+    const nonDiseased = N * (1 - p);
+
+    // Full population: index test versus true disease status.
+    const tp = diseased * se;
+    const fn = diseased * (1 - se);
+    const fp = nonDiseased * (1 - sp);
+    const tn = nonDiseased * sp;
+
+    /*
+      Verification process:
+
+      Index-positive individuals are verified with probability vPos.
+      Index-negative individuals are verified with probability vNeg.
+
+      Verification is assumed random within each index-test group.
+    */
+
+    const vTP = tp * vPos;
+    const vFP = fp * vPos;
+    const vFN = fn * vNeg;
+    const vTN = tn * vNeg;
+
+    const verifiedDiseased = vTP + vFN;
+    const verifiedNonDiseased = vFP + vTN;
+    const verifiedPositive = vTP + vFP;
+    const verifiedNegative = vFN + vTN;
+    const verifiedTotal = verifiedDiseased + verifiedNonDiseased;
+
+    // Apparent accuracy in the verified subset.
+    const appSe =
+      verifiedDiseased > 0 ? vTP / verifiedDiseased : NaN;
+
+    const appSp =
+      verifiedNonDiseased > 0 ? vTN / verifiedNonDiseased : NaN;
+
+    // Update parameter labels.
+    put("prevOut", pct(p));
+    put("sensOut", pct(se));
+    put("specOut", pct(sp));
+    put("verifyPosOut", pct(vPos));
+    put("verifyNegOut", pct(vNeg));
+
+    // Table A: full population.
+    put("fullTP", fmt(tp));
+    put("fullFN", fmt(fn));
+    put("fullD", fmt(diseased));
+    put("fullFP", fmt(fp));
+    put("fullTN", fmt(tn));
+    put("fullND", fmt(nonDiseased));
+    put("fullPos", fmt(tp + fp));
+    put("fullNeg", fmt(fn + tn));
+
+    // Table B: verified subset.
+    put("verTP", fmt(vTP));
+    put("verFN", fmt(vFN));
+    put("verD", fmt(verifiedDiseased));
+    put("verFP", fmt(vFP));
+    put("verTN", fmt(vTN));
+    put("verND", fmt(verifiedNonDiseased));
+    put("verPos", fmt(verifiedPositive));
+    put("verNeg", fmt(verifiedNegative));
+    put("verTotal", fmt(verifiedTotal));
+
+    // Accuracy measures.
+    put("trueSe", pct(se));
+    put("appSe", pct(appSe));
+    put("trueSp", pct(sp));
+    put("appSp", pct(appSp));
+
+    // Dynamic interpretation.
+    let message;
+
+    if (vPos === vNeg) {
+
+      message =
+        "Both index-positive and index-negative individuals are verified " +
+        "at the same rate. Under the stated assumptions, the verified " +
+        "subset is representative with respect to verification, so " +
+        "apparent sensitivity and specificity match the full-population values.";
+
+    } else if (vPos > vNeg) {
+
+      message =
+        "Index-positive individuals are more likely to receive the " +
+        "reference standard. This enriches the verified subset with " +
+        "index-positive results, inflating apparent sensitivity and " +
+        "reducing apparent specificity relative to the full population.";
+
+    } else {
+
+      message =
+        "Index-negative individuals are more likely to receive the " +
+        "reference standard. This enriches the verified subset with " +
+        "index-negative results, reducing apparent sensitivity and " +
+        "inflating apparent specificity relative to the full population.";
+    }
+
+    if (verifiedDiseased === 0 || verifiedNonDiseased === 0) {
+      message +=
+        " At least one apparent accuracy measure cannot be estimated " +
+        "because the verified subset contains no individuals in the " +
+        "relevant true-disease group.";
+    }
+
+    put("takeaway", message);
+  }
+
+  // Slider events.
+  ids.forEach(id => {
+    el[id].addEventListener("input", update);
+  });
+
+  // Reset values.
+  document.getElementById("reset").addEventListener("click", () => {
+
+    const defaults = {
+      prev: 10,
+      sens: 80,
+      spec: 90,
+      verifyPos: 90,
+      verifyNeg: 20
+    };
+
+    ids.forEach(id => {
+      el[id].value = defaults[id];
+    });
+
+    update();
+  });
+
+  update();
+
+})();
+</script>
+
+</body>
+</html>

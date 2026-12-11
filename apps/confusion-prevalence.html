@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevalence and diagnostic accuracy</title>
+<style>
+  :root {
+    --ink: #263746;
+    --muted: #647582;
+    --navy: #003B5C;
+    --blue: #0077A8;
+    --light-blue: #4CA6C8;
+    --teal: #00A6A6;
+    --line: #D7E3E9;
+    --panel: #F3F7F9;
+    --pale-blue: #EAF4F8;
+    --teal-callout: #E8F5F4;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body {
+    padding: 8px 12px;
+    color: var(--ink);
+    background: #FFFFFF;
+    font: 14px/1.35 "Avenir Next Rounded", "Avenir Next", Avenir, Arial, sans-serif;
+  }
+  .app {
+    width: 100%;
+    max-width: 1050px;
+    height: 100%;
+    max-height: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  .intro { margin: 0; color: var(--muted); font-size: .9rem; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .control {
+    padding: 9px 12px 7px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .control-head { display: flex; justify-content: space-between; gap: 8px; }
+  label { color: var(--navy); font-weight: 700; }
+  output { color: var(--blue); font-weight: 700; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; margin: 8px 0 1px; accent-color: var(--teal); }
+  .table-wrap { overflow: visible; }
+  table { width: 100%; border-collapse: collapse; text-align: center; font-size: .92rem; }
+  th, td { padding: 7px 9px; border: 1px solid var(--line); }
+  thead th { color: var(--navy); background: var(--pale-blue); font-weight: 700; }
+  tbody th { text-align: left; color: var(--navy); background: var(--panel); }
+  td { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tp { background: #E8F5F4; }
+  .fn { background: #F3F7F9; }
+  .fp { background: #EAF4F8; }
+  .tn { background: #FFFFFF; }
+  .results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .result {
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .result.primary { background: var(--teal-callout); border-color: #A9D8D5; border-left: 4px solid var(--teal); }
+  .result .kicker { color: var(--muted); font-size: .82rem; }
+  .result .value { margin-top: 1px; color: var(--navy); font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .formula { margin: 0; color: var(--muted); font-size: .78rem; }
+  .actions { display: flex; justify-content: flex-end; margin: 0; }
+  button {
+    padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px;
+    background: #FFFFFF; color: var(--blue); font: inherit; font-size: .8rem;
+    cursor: pointer;
+  }
+  button:hover { background: var(--pale-blue); }
+  @media (max-width: 650px) {
+    html, body { height: auto; overflow: auto; }
+    .app { height: auto; max-height: none; }
+    .controls { grid-template-columns: 1fr; }
+    .results { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="controls" aria-label="Model parameters">
+    <div class="control">
+      <div class="control-head"><label for="prev">True prevalence</label><output id="prevOut">10%</output></div>
+      <input id="prev" type="range" min="0" max="100" step="1" value="10">
+    </div>
+    <div class="control">
+      <div class="control-head"><label for="sens">Sensitivity</label><output id="sensOut">90%</output></div>
+      <input id="sens" type="range" min="0" max="100" step="1" value="90">
+    </div>
+    <div class="control">
+      <div class="control-head"><label for="spec">Specificity</label><output id="specOut">90%</output></div>
+      <input id="spec" type="range" min="0" max="100" step="1" value="90">
+    </div>
+  </section>
+
+  <div class="actions"><button id="reset" type="button">Reset values</button></div>
+
+  <div class="table-wrap">
+    <table aria-label="Expected 2 by 2 confusion table">
+      <thead>
+        <tr>
+          <th rowspan="2">True status</th>
+          <th colspan="2">Test result</th>
+          <th rowspan="2">Total</th>
+        </tr>
+        <tr><th>Positive</th><th>Negative</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Condition present</th>
+          <td class="tp" id="tp">90</td>
+          <td class="fn" id="fn">10</td>
+          <td id="diseaseTotal">100</td>
+        </tr>
+        <tr>
+          <th>Condition absent</th>
+          <td class="fp" id="fp">90</td>
+          <td class="tn" id="tn">810</td>
+          <td id="noDiseaseTotal">900</td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <td id="testPositive">180</td>
+          <td id="testNegative">820</td>
+          <td id="populationTotal">1,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="results">
+    <div class="result">
+      <div class="kicker">True prevalence</div>
+      <div class="value" id="trueResult">10.0%</div>
+    </div>
+    <div class="result primary">
+      <div class="kicker">Apparent prevalence (test-positive proportion)</div>
+      <div class="value" id="apparentResult">18.0%</div>
+    </div>
+  </section>
+  <p class="formula">Apparent prevalence = (true prevalence × sensitivity) + [(1 − true prevalence) × (1 − specificity)].</p>
+  <p class="formula">Counts are expected values and may be fractional.</p>
+</main>
+
+<script>
+(() => {
+  const N = 1000;
+  const ids = ["prev", "sens", "spec"];
+  const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  const fmt = x => Number(x).toLocaleString("en-CA", { maximumFractionDigits: 1 });
+  const pct = x => (100 * x).toFixed(1) + "%";
+  const put = (id, value) => { document.getElementById(id).textContent = value; };
+
+  function update() {
+    const p = Number(el.prev.value) / 100;
+    const se = Number(el.sens.value) / 100;
+    const sp = Number(el.spec.value) / 100;
+
+    const tp = N * p * se;
+    const fn = N * p * (1 - se);
+    const fp = N * (1 - p) * (1 - sp);
+    const tn = N * (1 - p) * sp;
+    const apparent = (tp + fp) / N;
+
+    put("prevOut", pct(p));
+    put("sensOut", pct(se));
+    put("specOut", pct(sp));
+    put("tp", fmt(tp));
+    put("fn", fmt(fn));
+    put("fp", fmt(fp));
+    put("tn", fmt(tn));
+    put("diseaseTotal", fmt(tp + fn));
+    put("noDiseaseTotal", fmt(fp + tn));
+    put("testPositive", fmt(tp + fp));
+    put("testNegative", fmt(fn + tn));
+    put("populationTotal", fmt(N));
+    put("trueResult", pct(p));
+    put("apparentResult", pct(apparent));
+  }
+
+  ids.forEach(id => el[id].addEventListener("input", update));
+  document.getElementById("reset").addEventListener("click", () => {
+    el.prev.value = 10;
+    el.sens.value = 90;
+    el.spec.value = 90;
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

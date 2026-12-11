@@ -1,0 +1,412 @@
+
+/* ============================================================
+   BCCDC-inspired Reveal.js presentation theme
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   Colour palette
+   ------------------------------------------------------------ */
+
+:root {
+  --bccdc-navy: #003B5C;
+  --bccdc-blue: #0077A8;
+  --bccdc-light-blue: #4CA6C8;
+  --bccdc-pale-blue: #EAF4F8;
+  --bccdc-teal: #00A6A6;
+
+  --bccdc-text: #263746;
+  --bccdc-muted: #647582;
+  --bccdc-background: #FFFFFF;
+  --bccdc-border: #D7E3E9;
+}
+
+
+/* ------------------------------------------------------------
+   Global presentation styling
+   ------------------------------------------------------------ */
+
+.reveal {
+  font-family: "Avenir Next Rounded", "Avenir Next",
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--bccdc-text);
+  background: var(--bccdc-background);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 0 0.5em;
+  box-sizing: border-box;
+}
+
+
+/* ------------------------------------------------------------
+   Headings
+   ------------------------------------------------------------ */
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: "Avenir Next Rounded", "Avenir Next",
+               "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  color: var(--bccdc-navy);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+
+.reveal h1 {
+  font-size: 2.1em;
+}
+
+.reveal h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.65em;
+}
+
+.reveal h3 {
+  font-size: 1.15em;
+  color: var(--bccdc-blue);
+}
+
+.reveal h4 {
+  font-size: 1em;
+}
+
+
+/* Underline beneath standard slide headings */
+
+.reveal h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin-top: 0.3em;
+  background: var(--bccdc-blue);
+  border-radius: 2px;
+}
+
+
+/* ------------------------------------------------------------
+   Title and section divider slides
+   ------------------------------------------------------------ */
+
+.reveal .title-slide {
+  background: var(--bccdc-pale-blue);
+  color: var(--bccdc-navy);
+  text-align: left;
+  padding: 2em;
+}
+
+.reveal .title-slide h1,
+.reveal .title-slide h2,
+.reveal .title-slide h3,
+.reveal .title-slide p {
+  color: var(--bccdc-navy);
+}
+
+/* Underline beneath section divider titles */
+
+.reveal .title-slide h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin-top: 0.5em;
+  background: var(--bccdc-blue);
+  border-radius: 2px;
+}
+
+
+/* ------------------------------------------------------------
+   Text and links
+   ------------------------------------------------------------ */
+
+.reveal p,
+.reveal li {
+  color: var(--bccdc-text);
+  line-height: 1.4;
+}
+
+.reveal strong,
+.reveal b {
+  color: var(--bccdc-navy);
+  font-weight: 600;
+}
+
+.reveal a {
+  color: var(--bccdc-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.reveal a:hover {
+  color: var(--bccdc-teal);
+}
+
+
+/* ------------------------------------------------------------
+   Lists
+   ------------------------------------------------------------ */
+
+.reveal ul,
+.reveal ol {
+  margin-left: 0.8em;
+}
+
+.reveal li {
+  margin-bottom: 0.35em;
+}
+
+.reveal ul li::marker {
+  color: var(--bccdc-blue);
+}
+
+
+/* ------------------------------------------------------------
+   Tables
+   ------------------------------------------------------------ */
+
+.reveal table {
+  font-size: 0.7em;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.reveal table th {
+  background: var(--bccdc-navy);
+  color: white;
+  font-weight: 600;
+  padding: 0.5em 0.7em;
+}
+
+.reveal table td {
+  padding: 0.45em 0.7em;
+  border-bottom: 1px solid var(--bccdc-border);
+}
+
+.reveal table tr:nth-child(even) {
+  background: var(--bccdc-pale-blue);
+}
+
+
+/* ------------------------------------------------------------
+   Images and logos
+   ------------------------------------------------------------ */
+
+.reveal .slide-logo {
+  height: 8% !important;
+  width: 12% !important;
+  max-width: unset !important;
+  max-height: unset !important;
+  object-fit: contain;
+}
+
+
+/* ------------------------------------------------------------
+   Code blocks
+   ------------------------------------------------------------ */
+
+.reveal pre {
+  font-family: "Source Code Pro", "Courier New", monospace;
+  font-size: 0.65em;
+  line-height: 1.4;
+  color: var(--bccdc-text);
+  background: #F3F7F9;
+  border: 1px solid var(--bccdc-border);
+  border-left: 4px solid var(--bccdc-blue);
+  border-radius: 4px;
+  padding: 0.8em 1em;
+  margin: 0.5em 0;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+.reveal code {
+  font-family: "Source Code Pro", "Courier New", monospace;
+  color: var(--bccdc-navy);
+  background: var(--bccdc-pale-blue);
+  padding: 0.1em 0.25em;
+  border-radius: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   Captions and footnotes
+   ------------------------------------------------------------ */
+
+.caption {
+  font-size: 0.6em;
+  color: var(--bccdc-muted);
+  width: 80%;
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 10px;
+  width: 80%;
+  font-size: 0.55em;
+  color: var(--bccdc-muted);
+}
+
+
+/* ------------------------------------------------------------
+   Background overlays
+   ------------------------------------------------------------ */
+
+.background-cover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.background-coverer {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* ------------------------------------------------------------
+   Utility classes
+   ------------------------------------------------------------ */
+
+#container {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.center-xy {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+
+/* ------------------------------------------------------------
+   BCCDC-style callout panels
+   ------------------------------------------------------------ */
+
+.callout {
+  background: var(--bccdc-pale-blue);
+  border-left: 5px solid var(--bccdc-blue);
+  padding: 0.7em 1em;
+  border-radius: 3px;
+  color: var(--bccdc-text);
+}
+
+.callout-teal {
+  background: #E8F5F4;
+  border-left: 5px solid var(--bccdc-teal);
+  padding: 0.7em 1em;
+  border-radius: 3px;
+  color: var(--bccdc-text);
+}
+
+
+/* ------------------------------------------------------------
+   Key message panels
+   ------------------------------------------------------------ */
+
+.key-message {
+  background: var(--bccdc-navy);
+  color: white;
+  padding: 0.8em 1em;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.key-message strong {
+  color: white;
+}
+
+
+/* ------------------------------------------------------------
+   Muted secondary text
+   ------------------------------------------------------------ */
+
+.muted {
+  color: var(--bccdc-muted);
+  font-size: 0.8em;
+}
+
+
+/* ------------------------------------------------------------
+   Slide number
+   ------------------------------------------------------------ */
+
+.reveal .slide-number {
+  color: var(--bccdc-muted);
+  background: transparent;
+  font-size: 0.5em;
+}
+
+/* ============================================================
+   Opening presentation slide
+   ============================================================ */
+
+.reveal .slides section.opening-slide {
+  background: var(--bccdc-pale-blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 2em;
+}
+
+/* Main title */
+
+.reveal .slides section.opening-slide h2 {
+  color: var(--bccdc-navy);
+  font-size: 2.4em;
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: 90%;
+  margin: 0 auto 0.6em;
+  text-align: center;
+}
+
+/* Accent line */
+
+.reveal .slides section.opening-slide h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 5px;
+  background: var(--bccdc-blue);
+  border-radius: 3px;
+  margin: 0.7em auto;
+}
+
+/* Presenter */
+
+.reveal .slides section.opening-slide p {
+  color: var(--bccdc-navy);
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 0.5em 0;
+}
+
+/* Date: use a smaller, muted style */
+
+.reveal .slides section.opening-slide p:last-child {
+  color: var(--bccdc-muted);
+  font-size: 0.75em;
+  font-weight: 400;
+}
