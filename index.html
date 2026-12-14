@@ -278,7 +278,9 @@ q=\alpha\pi+(1-\beta)(1-\pi)
 <li><p>When disease prevalence low with fixed sensitivity and specificity <span class="math inline">\((1 - \beta)(1 - \pi) \gg \alpha \pi\)</span>,</p></li>
 <li><p>e.g.&nbsp;<span class="math inline">\(\pi = 0.01\)</span>, <span class="math inline">\(\alpha = 0.999\)</span>, <span class="math inline">\(\beta = 0.95\)</span> then <span class="math inline">\(q = 0.05949\)</span></p></li>
 <li><p>In general with an imperfect test the apparent prevalence will be greater than the actual prevalence due to abundance of false positives.</p></li>
+<li><p>For more than one test and assuming each test conditionally independent have the relationship,</p></li>
 </ul>
+<p><span class="math display">\[q_i = \alpha_i\pi + (1-\beta_i)(1-\pi)\]</span></p>
 </section>
 <section id="understanding-missclassification" class="slide level2">
 <h2>Understanding missclassification</h2>
@@ -287,9 +289,7 @@ q=\alpha\pi+(1-\beta)(1-\pi)
 </section>
 <section id="overview-of-rest-of-talk" class="slide level2 scrollable">
 <h2>Overview of rest of talk</h2>
-<p>Overview of the main issues:</p>
 <ol type="1">
-<li>Imperfect diagnostic test performance</li>
 <li>Incorporation bias</li>
 <li>Verification bias</li>
 <li>Other forms of bias</li>
@@ -327,10 +327,68 @@ R=T\lor C
 <li>Apparent specificity can be 100%.</li>
 </ul>
 </section>
-<section id="composite-or-test-example" class="slide level2">
-<h2>Composite or test example</h2>
-<iframe src="apps/composite-or-prevalence.html" width="100%" height="560px" scrolling="no" style="border: none; overflow: hidden;" title="Interactive diagnostic confusion table">
-</iframe>
+<section id="composite-or-test-confusion-matrix-for-index-test" class="slide level2">
+<h2>Composite or test confusion matrix for index test</h2>
+<p>For a composite test <span class="math inline">\(C = I_1\lor I_2\)</span>, the confusion matrix in reference to the index test <span class="math inline">\(I_1\)</span> is,</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(I_1=1\)</span></th>
+<th><span class="math inline">\(I_1=0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(C=I_1\lor I_2=1\)</span></td>
+<td><span class="math inline">\(\alpha_1\pi + (1-\beta_1)(1-\pi)\)</span></td>
+<td><span class="math inline">\((1-\alpha_1)\alpha_2\pi + \beta_1(1 - \beta_2)(1-\pi)\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(C=I_1 \lor I_2 = 0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\beta_1\beta_2\pi + (1-\alpha_1)(1-\alpha_2)(1-\pi)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>This produces 100% apparent specificity by definition.</p>
+</section>
+<section id="composite-or-test-confusion-matrix-for-disease" class="slide level2">
+<h2>Composite or test confusion matrix for disease</h2>
+<p>For a composite test <span class="math inline">\(C = I_1\lor I_2\)</span>, the confusion matrix in reference to the disease <span class="math inline">\(D\)</span> is,</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(C=I_1\lor I_2=1\)</span></th>
+<th><span class="math inline">\(C=I_1\lor I_2=0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(D=1\)</span></td>
+<td><span class="math inline">\((1-(1-\alpha_1)(1-\alpha_2))\pi\)</span></td>
+<td><span class="math inline">\((1-\alpha_1)(1-\alpha_2)\pi\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D=0\)</span></td>
+<td><span class="math inline">\((1-\beta_1\beta_2)(1-\pi)\)</span></td>
+<td><span class="math inline">\(\beta_1\beta_2(1-\pi)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>True composite sensitivity is <span class="math inline">\(1 - (1-\alpha_1)(1-\alpha_2)\)</span>, and true composite specificity is <span class="math inline">\(\beta_1\beta_2\)</span>.</p>
+<p>So sensitivity is greater than either tests sensitivity, but specificity is lower than either tests specificity.</p>
 </section>
 <section id="incorporation-bias-and-composite-reference-standard" class="slide level2">
 <h2>Incorporation bias: AND composite reference standard</h2>
@@ -343,25 +401,68 @@ C=I\land R
 <li>Every index-test-negative individual is composite-negative.</li>
 </ul>
 </section>
-<section id="composite-and-test-example" class="slide level2">
-<h2>Composite and test example</h2>
-<iframe src="apps/and_composite_incorporation_bias.html" width="100%" height="560px" scrolling="no" style="border: none; overflow: hidden;" title="Interactive composite and confusion table">
-</iframe>
+<section id="composite-and-test-confusion-matrix-for-index-test" class="slide level2">
+<h2>Composite and test confusion matrix for index test</h2>
+<p>For a composite test <span class="math inline">\(C = I_1\land I_2\)</span>, the confusion matrix in reference to the index test <span class="math inline">\(I_1\)</span> is,</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(I_1=1\)</span></th>
+<th><span class="math inline">\(I_1=0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(C=I_1\land I_2=1\)</span></td>
+<td><span class="math inline">\(\alpha_1\alpha_2\pi + (1-\beta_1)(1-\beta_2)(1-\pi)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(C=I_1 \land I_2 = 0\)</span></td>
+<td><span class="math inline">\(\alpha_1(1-\alpha_2)\pi + (1-\beta_1)\beta_2(1-\pi)\)</span></td>
+<td><span class="math inline">\((1-\alpha_1)\pi + \beta_1(1-\pi)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>This produces 100% apparent sensitivity by definition.</p>
 </section>
-<section id="whats-happening-here" class="slide level2">
-<h2>What’s happening here?</h2>
-<p>The composite test is <span class="math inline">\(C=I\land R\)</span>, given the notation,</p>
-<ul>
-<li><span class="math inline">\(\pi = P(D=1)\)</span> true prevalence</li>
-<li><span class="math inline">\(\alpha_I = P(T_I = 1 | D  = 1)\)</span> index test sensitivity</li>
-<li><span class="math inline">\(\beta_I = P(T_I = 0 | D  = 0)\)</span> index test specificity</li>
-<li><span class="math inline">\(\alpha_R = P(T_R = 1 | D  = 1)\)</span> reference test sensitivity</li>
-<li><span class="math inline">\(\beta_R = P(T_R = 0 | D  = 0)\)</span> reference test specificity</li>
-</ul>
-<p>We have the following for the apparent sensitivity:</p>
-<p><span class="math display">\[P(T_R = 1 | T_C = 1) = \frac{\alpha_R\pi + (1 - \beta_R)(1 - \pi)}{\alpha_I\alpha_R\pi + (1 - \beta_I)(1 - \beta_R)(1 - \pi)},\]</span></p>
-<p>and for apparent specificity:</p>
-<p><span class="math display">\[P(T_ R = 0 \mid T_C = 0 ) = \frac{(1 - \alpha_R)\pi + \beta_R(1 - \pi)}{1 - \alpha_I\alpha_R\pi - (1 - \beta_I)(1 - \beta_R)(1 - \pi)}.\]</span></p>
+<section id="composite-and-test-confusion-matrix-for-disease" class="slide level2">
+<h2>Composite and test confusion matrix for disease</h2>
+<p>For a composite test <span class="math inline">\(C = I_1\land I_2\)</span>, the confusion matrix in reference to the disease <span class="math inline">\(D\)</span> is,</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(C=I_1\land I_2=1\)</span></th>
+<th><span class="math inline">\(C=I_1\land I_2=0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(D=1\)</span></td>
+<td><span class="math inline">\(\alpha_1\alpha_2\pi\)</span></td>
+<td><span class="math inline">\((1-\alpha_1\alpha_2)\pi\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D=0\)</span></td>
+<td><span class="math inline">\((1-\beta_1)(1-\beta_2)(1-\pi)\)</span></td>
+<td><span class="math inline">\(\left(1-(1-\beta_1)(1-\beta_2)\right)(1-\pi)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>True composite sensitivity is <span class="math inline">\(\alpha_1\alpha_2\)</span>, and true composite specificity is <span class="math inline">\(1-(1-\beta_1)(1-\beta_2)\)</span>.</p>
+<p>So sensitivity is lower than either tests sensitivity, but specificity is greater than either tests specificity.</p>
 </section></section>
 <section>
 <section id="verification-bias" class="title-slide slide level1 center">
@@ -747,8 +848,8 @@ P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\al
 <div class="cell-output cell-output-stdout">
 <pre><code>             test_one
 disease_state   0   1
-            0 455 457
-            1   5  83</code></pre>
+            0 433 469
+            1   8  90</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(disease_state,test_one,test_two,Y)</span>
 <span id="cb7-2"><a href=""></a></span>
@@ -760,11 +861,11 @@ Call:  glm(formula = Y ~ disease_state, family = binomial())
 
 Coefficients:
   (Intercept)  disease_state  
-      -0.5484         2.0525  
+      -0.4743         2.6491  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1351 
-Residual Deviance: 1282     AIC: 1286</code></pre>
+Null Deviance:      1369 
+Residual Deviance: 1266     AIC: 1270</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="co"># test one comparison</span></span>
 <span id="cb9-2"><a href=""></a>res <span class="ot">&lt;-</span> <span class="fu">glm</span>(Y <span class="sc">~</span> test_one, <span class="at">family=</span><span class="fu">binomial</span>())</span>
@@ -775,11 +876,11 @@ Call:  glm(formula = Y ~ test_one, family = binomial())
 
 Coefficients:
 (Intercept)     test_one  
-    -0.5622       0.3315  
+    -0.4951       0.4056  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1351 
-Residual Deviance: 1344     AIC: 1348</code></pre>
+Null Deviance:      1369 
+Residual Deviance: 1359     AIC: 1363</code></pre>
 </div>
 </div>
 </section>

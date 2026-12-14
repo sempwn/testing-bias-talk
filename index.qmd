@@ -115,6 +115,10 @@ $(1 - \beta)(1 - \pi) \gg \alpha \pi$,
 - e.g. $\pi = 0.01$, $\alpha = 0.999$, $\beta = 0.95$ then $q = 0.05949$
 - In general with an imperfect test the apparent prevalence will be greater than
 the actual prevalence due to abundance of false positives.
+- For more than one test and assuming each test conditionally independent have
+the relationship,
+
+$$q_i = \alpha_i\pi + (1-\beta_i)(1-\pi)$$
 
 
 ## Understanding missclassification
@@ -131,13 +135,10 @@ the actual prevalence due to abundance of false positives.
 
 ## Overview of rest of talk
 
-Overview of the main issues:
-
-1. Imperfect diagnostic test performance
-2. Incorporation bias
-3. Verification bias
-4. Other forms of bias
-5. Multiple imperfect tests and the absence of a gold standard
+1. Incorporation bias
+2. Verification bias
+3. Other forms of bias
+4. Multiple imperfect tests and the absence of a gold standard
 
 
 # Incorporation bias
@@ -167,16 +168,36 @@ $$
 - Apparent specificity can be 100%.
 
 
-## Composite or test example
+## Composite or test confusion matrix for index test
 
-<iframe
-  src="apps/composite-or-prevalence.html"
-  width="100%"
-  height="560px"
-  scrolling="no"
-  style="border: none; overflow: hidden;"
-  title="Interactive diagnostic confusion table">
-</iframe>
+For a composite test $C = I_1\lor I_2$, the confusion matrix in reference
+to the index test $I_1$ is,
+
+| | $I_1=1$ | $I_1=0$ |
+|---|---|---|
+| $C=I_1\lor I_2=1$ | $\alpha_1\pi + (1-\beta_1)(1-\pi)$ | $(1-\alpha_1)\alpha_2\pi + \beta_1(1 - \beta_2)(1-\pi)$ |
+| $C=I_1 \lor I_2 = 0$ | $0$ | $\beta_1\beta_2\pi + (1-\alpha_1)(1-\alpha_2)(1-\pi)$ |
+
+
+This produces 100% apparent specificity by definition.
+
+## Composite or test confusion matrix for disease
+
+For a composite test $C = I_1\lor I_2$, the confusion matrix in reference
+to the disease $D$ is,
+
+| | $C=I_1\lor I_2=1$ | $C=I_1\lor I_2=0$ |
+|---|---|---|
+| $D=1$ | $(1-(1-\alpha_1)(1-\alpha_2))\pi$ | $(1-\alpha_1)(1-\alpha_2)\pi$ |
+| $D=0$ | $(1-\beta_1\beta_2)(1-\pi)$ | $\beta_1\beta_2(1-\pi)$ |
+
+
+True composite sensitivity is $1 - (1-\alpha_1)(1-\alpha_2)$,
+and true composite specificity is $\beta_1\beta_2$.
+
+So sensitivity is greater than either tests sensitivity, but specificity is lower
+than either tests specificity.
+
 
 
 ## Incorporation bias: AND composite reference standard
@@ -191,34 +212,35 @@ $$
 - Every index-test-negative individual is composite-negative.
 
 
-## Composite and test example
+## Composite and test confusion matrix for index test
 
-<iframe
-  src="apps/and_composite_incorporation_bias.html"
-  width="100%"
-  height="560px"
-  scrolling="no"
-  style="border: none; overflow: hidden;"
-  title="Interactive composite and confusion table">
-</iframe>
+For a composite test $C = I_1\land I_2$, the confusion matrix in reference
+to the index test $I_1$ is,
 
-## What's happening here?
+| | $I_1=1$ | $I_1=0$ |
+|---|---|---|
+| $C=I_1\land I_2=1$ | $\alpha_1\alpha_2\pi + (1-\beta_1)(1-\beta_2)(1-\pi)$ | $0$ |
+| $C=I_1 \land I_2 = 0$ | $\alpha_1(1-\alpha_2)\pi + (1-\beta_1)\beta_2(1-\pi)$ | $(1-\alpha_1)\pi + \beta_1(1-\pi)$ |
 
-The composite test is $C=I\land R$, given the notation,
+This produces 100% apparent sensitivity by definition.
 
-- $\pi = P(D=1)$ true prevalence
-- $\alpha_I = P(T_I = 1 | D  = 1)$ index test sensitivity
-- $\beta_I = P(T_I = 0 | D  = 0)$ index test specificity
-- $\alpha_R = P(T_R = 1 | D  = 1)$ reference test sensitivity
-- $\beta_R = P(T_R = 0 | D  = 0)$ reference test specificity
+## Composite and test confusion matrix for disease
 
-We have the following for the apparent sensitivity:
+For a composite test $C = I_1\land I_2$, the confusion matrix in reference
+to the disease $D$ is,
 
-$$P(T_R = 1 | T_C = 1) = \frac{\alpha_R\pi + (1 - \beta_R)(1 - \pi)}{\alpha_I\alpha_R\pi + (1 - \beta_I)(1 - \beta_R)(1 - \pi)},$$
+| | $C=I_1\land I_2=1$ | $C=I_1\land I_2=0$ |
+|---|---|---|
+| $D=1$ | $\alpha_1\alpha_2\pi$ | $(1-\alpha_1\alpha_2)\pi$ |
+| $D=0$ | $(1-\beta_1)(1-\beta_2)(1-\pi)$ | $\left(1-(1-\beta_1)(1-\beta_2)\right)(1-\pi)$ |
 
-and for apparent specificity:
 
-$$P(T_ R = 0 \mid T_C = 0 ) = \frac{(1 - \alpha_R)\pi + \beta_R(1 - \pi)}{1 - \alpha_I\alpha_R\pi - (1 - \beta_I)(1 - \beta_R)(1 - \pi)}.$$
+True composite sensitivity is $\alpha_1\alpha_2$,
+and true composite specificity is $1-(1-\beta_1)(1-\beta_2)$.
+
+So sensitivity is lower than either tests sensitivity, but specificity is greater
+than either tests specificity.
+
 
 # Verification bias
 
