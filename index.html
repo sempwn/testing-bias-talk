@@ -789,7 +789,7 @@ T_{ij}\mid D_i=0\sim\operatorname{Bernoulli}(1-\beta_j)
 <li>If so can write down the marginal likelihood:</li>
 </ul>
 <p><span class="math display">\[
-P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\alpha^{T_{ij}}(1-\alpha_j)^{1-T_{ij}} + (1-\pi)\prod_{j=1}^{K}(1-\beta)^{T_{ij}}\beta_j^{1-T_{ij}} \right]
+P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\prod_{j=1}^{K}\left[\pi\alpha_j^{T_{ij}}(1-\alpha_j)^{1-T_{ij}} + (1-\pi)(1-\beta_j)^{T_{ij}}\beta_j^{1-T_{ij}} \right]
 \]</span></p>
 <ul>
 <li>No dependence on <span class="math inline">\(D_i\)</span>, but still may end up with identifiability issues!</li>
@@ -848,8 +848,8 @@ P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\al
 <div class="cell-output cell-output-stdout">
 <pre><code>             test_one
 disease_state   0   1
-            0 433 469
-            1   8  90</code></pre>
+            0 438 467
+            1   3  92</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(disease_state,test_one,test_two,Y)</span>
 <span id="cb7-2"><a href=""></a></span>
@@ -861,11 +861,11 @@ Call:  glm(formula = Y ~ disease_state, family = binomial())
 
 Coefficients:
   (Intercept)  disease_state  
-      -0.4743         2.6491  
+      -0.5032         2.3449  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1369 
-Residual Deviance: 1266     AIC: 1270</code></pre>
+Null Deviance:      1362 
+Residual Deviance: 1275     AIC: 1279</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="co"># test one comparison</span></span>
 <span id="cb9-2"><a href=""></a>res <span class="ot">&lt;-</span> <span class="fu">glm</span>(Y <span class="sc">~</span> test_one, <span class="at">family=</span><span class="fu">binomial</span>())</span>
@@ -876,10 +876,10 @@ Call:  glm(formula = Y ~ test_one, family = binomial())
 
 Coefficients:
 (Intercept)     test_one  
-    -0.4951       0.4056  
+    -0.4472       0.2426  
 
 Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-Null Deviance:      1369 
+Null Deviance:      1362 
 Residual Deviance: 1359     AIC: 1363</code></pre>
 </div>
 </div>

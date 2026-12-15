@@ -25,3 +25,22 @@ table(D,T2)
 
 table(D,C_and)
 table(C_and,T1)
+
+table(D,C_or)
+table(C_or,T1)
+
+
+# calculate log-likelihood for a fixed prevalence sensitivity and 
+# specificity
+log_likelihood <- function(T1,T2,p,alpha_1,alpha_2,beta_1,beta_2){
+  test_one_true <- alpha_1^T1*(1-alpha_1)^T1
+  test_one_false <- (1-beta_1)^T1*(beta_1)^T1
+  test_two_true <- alpha_2^T2*(1-alpha_2)^T2
+  test_two_false <- (1-beta_2)^T2*(beta_2)^T2
+  
+  inner_log <- p*test_one_true*test_two_true + (1-p)*test_one_false*test_two_false
+  
+  return(sum(log(inner_log)))
+}
+
+

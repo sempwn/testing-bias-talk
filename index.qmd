@@ -495,7 +495,7 @@ $$
 
 
 $$
-P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\left[\pi\prod_{j=1}^{K}\alpha^{T_{ij}}(1-\alpha_j)^{1-T_{ij}} + (1-\pi)\prod_{j=1}^{K}(1-\beta)^{T_{ij}}\beta_j^{1-T_{ij}} \right]
+P(\pi,Se_j,Sp_j\mid j = 1,\ldots,K) = \prod_{i=1}^{N}\prod_{j=1}^{K}\left[\pi\alpha_j^{T_{ij}}(1-\alpha_j)^{1-T_{ij}} + (1-\pi)(1-\beta_j)^{T_{ij}}\beta_j^{1-T_{ij}} \right]
 $$
 
 - No dependence on $D_i$, but still may end up with identifiability issues!
